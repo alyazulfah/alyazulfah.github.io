@@ -1,15 +1,16 @@
 @import url('https://googleapis.com');
 
 :root {
-  --bg: #F6F4F0;              /* Warm alabaster stone */
-  --surface: #FFFFFF;         /* Crisp white cards */
-  --surface-hover: #FCFBF9;   /* Subtle lift */
-  --text: #1C1917;            /* Deep espresso charcoal */
-  --muted: #6B655F;           /* Warm stone gray */
-  --accent: #C85A32;          /* Rich burnt terracotta */
-  --accent-glow: rgba(200, 90, 50, 0.18);
-  --border: rgba(28, 25, 23, 0.09);
+  --bg: #F8F7FA;              /* Soft pearl white */
+  --surface: #FFFFFF;         /* Pure white cards */
+  --surface-hover: #F3F0F7;   /* Hint of lavender */
+  --text: #23192D;            /* Deep aubergine plum */
+  --muted: #6E6478;           /* Muted mauve gray */
+  --accent: #7C3AED;          /* Royal violet */
+  --accent-glow: rgba(124, 58, 237, 0.16);
+  --border: rgba(35, 25, 45, 0.08);
 }
+
 
 * {
   box-sizing: border-box;
@@ -138,13 +139,13 @@ h1, h2 {
 }
 
 h1 {
-  background: linear-gradient(to right, #1C1917, #57534E);
+  background: linear-gradient(to right, #23192D, #5B4B6E);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.navbar { background: rgba(255, 255, 255, 0.8); }
+.navbar { background: rgba(255, 255, 255, 0.85); }
 .btn-primary, .img-overlay span { color: #FFFFFF; }
-.contact-card { background: linear-gradient(145deg, #FFFFFF, #EFECE6); }
+.contact-card { background: linear-gradient(145deg, #FFFFFF, #F1EDF7); }
 
 .subtitle {
   color: var(--muted);
