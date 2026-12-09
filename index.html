@@ -12,7 +12,7 @@
   <header class="hero">
     <img src="profile.jpg" alt="Your Name" class="profile-pic" />
     <h1>Alya Zulfah</h1>
-    <p class="subtitle">An aspiring data analyst • Based in Johor Bahru</p>
+    <p class="subtitle">An aspiring data analyst </p>
     <nav class="nav-links">
       <a href="#education">Education</a>
       <a href="#projects">Projects</a>
@@ -67,6 +67,18 @@
       </div>
     </section>
 
+     <article class="project-card" onclick="document.getElementById('modal-2').showModal()">
+          <img src="project2.jpg" alt="Project Two Preview" />
+          <div class="project-info">
+            <h3>Project Title Two</h3>
+            <p>Short one-line summary of the project.</p>
+            <span class="read-more">View details →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
     <!-- POP-UP MODALS FOR PROJECT DETAILS -->
     <dialog id="modal-1" class="project-modal">
       <div class="modal-content">
@@ -80,6 +92,17 @@
     </dialog>
 
     <dialog id="modal-2" class="project-modal">
+      <div class="modal-content">
+        <button class="close-btn" onclick="this.closest('dialog').close()">✕</button>
+        <img src="project2.jpg" alt="Project Two Full" />
+        <h3>Project Title Two</h3>
+        <p class="meta">Tools Used: Research, Presentation, Canva</p>
+        <p>Detailed description for Project Two goes here. Add as many paragraphs as you need.</p>
+        <a href="https://github.com" target="_blank" class="btn">View Project Link</a>
+      </div>
+    </dialog>
+
+     <dialog id="modal-2" class="project-modal">
       <div class="modal-content">
         <button class="close-btn" onclick="this.closest('dialog').close()">✕</button>
         <img src="project2.jpg" alt="Project Two Full" />
@@ -104,11 +127,11 @@
     <section id="contact">
       <h2>Contact</h2>
       <div class="card contact-card">
-        <p>I’d love to connect! Feel free to reach out for collaborations or opportunities.</p>
+        <p>Feel free to reach out for collaborations or opportunities.</p>
         <div class="contact-links">
-          <a href="mailto:youremail@example.com">youremail@example.com</a>
-          <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-          <a href="https://github.com" target="_blank">GitHub</a>
+          <a href="mailto:alyazulfahzaki@gmail.com">alyazulfahzaki@gmail.com</a>
+          <a href="https://www.linkedin.com/in/alya-zulfah-mohd-zaki-45a15b443" target="_blank">LinkedIn</a>
+          <a href="https://github.com/alyazulfah" target="_blank">GitHub</a>
         </div>
       </div>
     </section>
