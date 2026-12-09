@@ -3,74 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — Portfolio</title>
+  <title>Your Name — Creative Portfolio</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Ambient Top Glow -->
-  <div class="ambient-glow"></div>
-
-  <!-- Frosted Glass Sticky Navigation -->
+  <!-- Chic Floating Header -->
   <nav class="navbar">
-    <span class="nav-brand">YN.</span>
+    <a href="#" class="nav-brand">YOUR NAME</a>
     <div class="nav-links">
       <a href="#education">Education</a>
-      <a href="#projects">Projects</a>
+      <a href="#projects">Selected Work</a>
       <a href="#reflection">Reflection</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Inquire</a>
     </div>
   </nav>
 
-  <!-- HERO: Photo & Name -->
+  <!-- EDITORIAL SPLIT HERO -->
   <header class="hero">
-    <div class="profile-ring">
-      <img src="profile.jpg" alt="Your Name" class="profile-pic" />
+    <div class="hero-text">
+      <span class="eyebrow">Portfolio — Edition 2026</span>
+      <h1>Curating ideas with <em>grace</em> &amp; intention.</h1>
+      <p class="subtitle">I’m <strong>Your Name</strong> — a student &amp; creative mind based in Johor Bahru, blending analytical thinking with refined visual storytelling.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Selected Work</a>
+        <a href="#contact" class="btn-secondary">Say Hello ↗</a>
+      </div>
     </div>
-    <span class="badge">Available for Opportunities</span>
-    <h1>Your Name</h1>
-    <p class="subtitle">Aspiring [Your Field/Role] • Crafting thoughtful solutions & digital experiences.</p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn-primary">Explore My Work ↓</a>
-      <a href="#contact" class="btn-secondary">Get in Touch</a>
+
+    <div class="hero-media">
+      <div class="portrait-frame">
+        <img src="profile.jpg" alt="Your Name" class="profile-pic" />
+        <div class="portrait-caption">Available for Opportunities</div>
+      </div>
     </div>
   </header>
+
+  <!-- CHIC EDITORIAL DIVIDER -->
+  <div class="marquee-strip">
+    <span>EDUCATION</span> • <span>CURATED PROJECTS</span> • <span>PERSONAL REFLECTION</span> • <span>CREATIVE DIRECTION</span> • <span>PORTFOLIO 2026</span>
+  </div>
 
   <main>
     <!-- EDUCATION SECTION -->
     <section id="education">
       <div class="section-header">
-        <span class="section-tag">01 / Background</span>
+        <span class="section-tag">I. Academic Background</span>
         <h2>Education</h2>
       </div>
 
-      <div class="timeline">
-        <div class="card timeline-card">
-          <div class="card-top">
+      <div class="edu-list">
+        <div class="edu-row">
+          <div class="edu-year">2023 — Present</div>
+          <div class="edu-details">
             <h3>Bachelor of [Your Major / Course]</h3>
-            <span class="pill">2023 – Present</span>
+            <p class="meta">University Name • Johor Bahru</p>
+            <p>Highlight academic honors, leadership positions, or areas of specialization that define your studies.</p>
           </div>
-          <p class="meta">University Name • Johor Bahru</p>
-          <p>Highlight key coursework, dean’s list honors, research focus, or leadership roles in student societies.</p>
         </div>
 
-        <div class="card timeline-card">
-          <div class="card-top">
+        <div class="edu-row">
+          <div class="edu-year">Graduated 2023</div>
+          <div class="edu-details">
             <h3>Pre-University / High School</h3>
-            <span class="pill">Graduated 2023</span>
+            <p class="meta">School Name</p>
+            <p>Highlight key achievements, co-curricular leadership, or foundational subjects.</p>
           </div>
-          <p class="meta">School Name</p>
-          <p>Highlight academic achievements, awards, or foundational subjects.</p>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS SECTION -->
+    <!-- CLICKABLE PROJECTS GALLERY -->
     <section id="projects">
       <div class="section-header">
-        <span class="section-tag">02 / Selected Work</span>
-        <h2>Featured Projects</h2>
-        <p class="section-hint">Click any project card to open the full case study.</p>
+        <span class="section-tag">II. Curated Archive</span>
+        <h2>Selected Projects</h2>
+        <p class="section-hint">Select any piece below to open the full project story.</p>
       </div>
 
       <div class="project-grid">
@@ -78,12 +86,15 @@
         <article class="project-card" onclick="document.getElementById('modal-1').showModal()">
           <div class="img-wrapper">
             <img src="project1.jpg" alt="Project One Preview" />
-            <div class="img-overlay"><span>Inspect Project ↗</span></div>
+            <div class="img-overlay"><span>Open Case Study</span></div>
           </div>
           <div class="project-info">
-            <span class="project-category">Web Design / Research</span>
+            <div class="project-meta-row">
+              <span class="project-category">01 / Design &amp; Strategy</span>
+              <span class="arrow-icon">↗</span>
+            </div>
             <h3>Project Title One</h3>
-            <p>A crisp one-line hook explaining what this project solves and why it matters.</p>
+            <p>A concise, evocative one-line summary of the concept and impact.</p>
           </div>
         </article>
 
@@ -91,12 +102,15 @@
         <article class="project-card" onclick="document.getElementById('modal-2').showModal()">
           <div class="img-wrapper">
             <img src="project2.jpg" alt="Project Two Preview" />
-            <div class="img-overlay"><span>Inspect Project ↗</span></div>
+            <div class="img-overlay"><span>Open Case Study</span></div>
           </div>
           <div class="project-info">
-            <span class="project-category">Case Study / App</span>
+            <div class="project-meta-row">
+              <span class="project-category">02 / Research &amp; Visuals</span>
+              <span class="arrow-icon">↗</span>
+            </div>
             <h3>Project Title Two</h3>
-            <p>A crisp one-line hook explaining what this project solves and why it matters.</p>
+            <p>A concise, evocative one-line summary of the concept and impact.</p>
           </div>
         </article>
       </div>
@@ -110,8 +124,8 @@
         <div class="modal-body">
           <span class="project-category">Tools: HTML • CSS • Figma</span>
           <h3>Project Title One</h3>
-          <p>Write the full story of your project here. Break down the challenge you faced, the research or steps you took, and the measurable results you achieved.</p>
-          <a href="https://github.com" target="_blank" class="btn-primary">View Live / Repository ↗</a>
+          <p>Share the full story behind this project—your inspiration, how you approached the challenge, and what you created.</p>
+          <a href="https://github.com" target="_blank" class="btn-primary">Explore Project ↗</a>
         </div>
       </div>
     </dialog>
@@ -121,10 +135,10 @@
         <button class="close-btn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
         <img src="project2.jpg" alt="Project Two Full" />
         <div class="modal-body">
-          <span class="project-category">Tools: Data Analysis • Canva</span>
+          <span class="project-category">Tools: Research • Editorial • Canva</span>
           <h3>Project Title Two</h3>
-          <p>Write the full story of Project Two here. Explain your role, key takeaways, and what makes this work stand out.</p>
-          <a href="https://github.com" target="_blank" class="btn-primary">View Live / Repository ↗</a>
+          <p>Share the full story behind Project Two—key insights, visual decisions, and outcomes.</p>
+          <a href="https://github.com" target="_blank" class="btn-primary">Explore Project ↗</a>
         </div>
       </div>
     </dialog>
@@ -132,30 +146,27 @@
     <!-- REFLECTION SECTION -->
     <section id="reflection">
       <div class="section-header">
-        <span class="section-tag">03 / Growth & Mindset</span>
+        <span class="section-tag">III. Perspective</span>
         <h2>Reflection</h2>
       </div>
-      <div class="card reflection-card">
+      <div class="reflection-box">
         <blockquote>
-          “Building meaningful work isn’t just about technical execution—it’s about understanding people and continuously refining how we solve problems.”
+          “True elegance in work comes from clarity of thought, attention to detail, and the courage to keep evolving.”
         </blockquote>
         <p>
-          Write your personal reflection here. Share how your academic journey and hands-on projects have shaped your skills, what challenges pushed you to grow, and the impact you aim to create next.
+          Write your personal reflection here. Share what your projects and studies have taught you, how your creative and analytical voice has matured, and what excites you about the next chapter.
         </p>
       </div>
     </section>
 
     <!-- CONTACT SECTION -->
     <section id="contact">
-      <div class="section-header">
-        <span class="section-tag">04 / Let's Connect</span>
-        <h2>Contact</h2>
-      </div>
-      <div class="card contact-card">
-        <h3>Have a project, role, or idea in mind?</h3>
-        <p>I’m always open to discussing new opportunities, collaborations, or simply connecting.</p>
+      <div class="contact-box">
+        <span class="section-tag">IV. Correspondence</span>
+        <h2>Let’s create something <em>memorable</em>.</h2>
+        <p>Open to internships, creative collaborations, and meaningful conversations.</p>
         <div class="contact-links">
-          <a href="mailto:youremail@example.com" class="btn-primary">Email Me</a>
+          <a href="mailto:youremail@example.com" class="btn-primary">Send an Email</a>
           <a href="https://linkedin.com" target="_blank" class="btn-secondary">LinkedIn ↗</a>
           <a href="https://github.com" target="_blank" class="btn-secondary">GitHub ↗</a>
         </div>
@@ -164,8 +175,10 @@
   </main>
 
   <footer>
-    <p>Designed & Built by Your Name • © 2026</p>
+    <span>© 2026 YOUR NAME</span>
+    <span>CRAFTED WITH INTENTION</span>
   </footer>
 
 </body>
 </html>
+
