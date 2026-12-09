@@ -1,44 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alya Zulfah — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>ALYA ZULFAH</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Projects</a>
+
+  <!-- HERO: Photo & Name -->
+  <header class="hero">
+    <img src="profile.jpg" alt="Your Name" class="profile-pic" />
+    <h1>Alya Zulfah</h1>
+    <p class="subtitle">An aspiring data analyst • Based in Johor Bahru</p>
+    <nav class="nav-links">
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
       <a href="#reflection">Reflection</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
+    <!-- EDUCATION SECTION -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card">
+        <h3>Bachelor of Computer Science (Data Engineering) with Honours</h3>
+        <p class="meta">Universiti Teknologi Malaysia (UTM) • 2026 – Present</p>
+      </div>
+        <h3>Foundation of Science</h3>
+        <p class="meta">Universiti Teknologi MARA (UiTM) • 2025 – 2026</p>
+      </div>
+      <div class="card">
+        <h3>SPM in science stream</h3>
+        <p class="meta">Sekolah Tun Fatimah (STF) • 2020 - 2024</p>
+      </div>
     </section>
 
-    <section id="work">
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
       <h2>Projects</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
+      <p class="section-hint">Click on any project to view more details.</p>
+
+      <div class="project-grid">
+        <!-- Project Card 1 -->
+        <article class="project-card" onclick="document.getElementById('modal-1').showModal()">
+          <img src="project1.jpg" alt="Project One Preview" />
+          <div class="project-info">
+            <h3>Industry Talk: Creative Thinking</h3>
+            <p>Short one-line summary of the project.</p>
+            <span class="read-more">View details →</span>
+          </div>
+        </article>
+
+        <!-- Project Card 2 -->
+        <article class="project-card" onclick="document.getElementById('modal-2').showModal()">
+          <img src="project2.jpg" alt="Project Two Preview" />
+          <div class="project-info">
+            <h3>Project Title Two</h3>
+            <p>Short one-line summary of the project.</p>
+            <span class="read-more">View details →</span>
+          </div>
+        </article>
+      </div>
     </section>
 
+    <!-- POP-UP MODALS FOR PROJECT DETAILS -->
+    <dialog id="modal-1" class="project-modal">
+      <div class="modal-content">
+        <button class="close-btn" onclick="this.closest('dialog').close()">✕</button>
+        <img src="project1.jpg" alt="Project One Full" />
+        <h3>Project Title One</h3>
+        <p class="meta">Tools Used: HTML, CSS, Figma</p>
+        <p>Write the full story of your project here! Explain the problem you solved, your design process, and what the final outcome looked like.</p>
+        <a href="https://github.com" target="_blank" class="btn">View Project Link</a>
+      </div>
+    </dialog>
+
+    <dialog id="modal-2" class="project-modal">
+      <div class="modal-content">
+        <button class="close-btn" onclick="this.closest('dialog').close()">✕</button>
+        <img src="project2.jpg" alt="Project Two Full" />
+        <h3>Project Title Two</h3>
+        <p class="meta">Tools Used: Research, Presentation, Canva</p>
+        <p>Detailed description for Project Two goes here. Add as many paragraphs as you need.</p>
+        <a href="https://github.com" target="_blank" class="btn">View Project Link</a>
+      </div>
+    </dialog>
+
+    <!-- REFLECTION SECTION -->
     <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
+      <h2>Reflection</h2>
+      <div class="card">
+        <p>
+          Write your personal reflection here. Share what you have learned throughout your studies and projects, how your perspective has grown, and what kind of work inspires you moving forward.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card contact-card">
+        <p>I’d love to connect! Feel free to reach out for collaborations or opportunities.</p>
+        <div class="contact-links">
+          <a href="mailto:youremail@example.com">youremail@example.com</a>
+          <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+          <a href="https://github.com" target="_blank">GitHub</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer><p>© 2026 Alya Zulfah</p></footer>
+  <footer>
+    <p>© 2026 Alya Zulfah</p>
+  </footer>
+
 </body>
 </html>
