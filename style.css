@@ -1,14 +1,14 @@
 @import url('https://googleapis.com');
 
 :root {
-  --bg: #0B1120;              /* Deep executive midnight */
-  --surface: #131C31;         /* Elevated slate card */
-  --surface-hover: #192540;   /* Hover highlight */
-  --text: #F8FAFC;            /* Crisp white text */
-  --muted: #94A3B8;           /* Cool silver-gray */
-  --accent: #38BDF8;          /* Electric sky blue */
-  --accent-glow: rgba(56, 189, 248, 0.25);
-  --border: rgba(255, 255, 255, 0.08);
+  --bg: #F6F4F0;              /* Warm alabaster stone */
+  --surface: #FFFFFF;         /* Crisp white cards */
+  --surface-hover: #FCFBF9;   /* Subtle lift */
+  --text: #1C1917;            /* Deep espresso charcoal */
+  --muted: #6B655F;           /* Warm stone gray */
+  --accent: #C85A32;          /* Rich burnt terracotta */
+  --accent-glow: rgba(200, 90, 50, 0.18);
+  --border: rgba(28, 25, 23, 0.09);
 }
 
 * {
@@ -138,12 +138,13 @@ h1, h2 {
 }
 
 h1 {
-  font-size: clamp(2.8rem, 6vw, 4rem);
-  line-height: 1.1;
-  background: linear-gradient(to right, #FFFFFF, #CBD5E1);
+  background: linear-gradient(to right, #1C1917, #57534E);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.navbar { background: rgba(255, 255, 255, 0.8); }
+.btn-primary, .img-overlay span { color: #FFFFFF; }
+.contact-card { background: linear-gradient(145deg, #FFFFFF, #EFECE6); }
 
 .subtitle {
   color: var(--muted);
