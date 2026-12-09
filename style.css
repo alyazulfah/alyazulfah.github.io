@@ -3,7 +3,6 @@
 :root {
   --bg: #070D19;              /* Deep midnight navy background */
   --surface: #0F192E;         /* Elevated navy Bento cards */
-  --surface-hover: #14223D;   /* Subtle card lift on hover */
   --text: #F8FAFC;            /* Crisp alabaster white */
   --muted: #94A3B8;           /* Cool silver-slate text */
   --accent: #60A5FA;          /* Clean luminous sky-blue */
@@ -115,50 +114,35 @@ h1, h2, h3 {
   color: var(--muted);
 }
 
-/* Hero Bento Card */
+/* Hero Bento Card: Photo Beside Name */
 .hero-card {
-  background: var(--surface);
+  background: linear-gradient(135deg, #132240 0%, var(--surface) 65%);
   border: 1px solid var(--border);
   border-radius: 24px;
-  overflow: hidden;
+  padding: 2.5rem;
   box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
   animation: popIn 0.6s ease-out;
 }
 
-.hero-banner {
-  height: 140px;
-  background: linear-gradient(120deg, #1E3A8A 0%, #172554 55%, #0F192E 100%);
-  border-bottom: 1px solid var(--border);
-}
-
-.hero-body {
-  padding: 0 2.25rem 2.25rem;
-  position: relative;
-}
-
 .profile-pic {
-  width: 124px;
-  height: 124px;
+  width: 155px;
+  height: 155px;
+  flex-shrink: 0;
   object-fit: cover;
-  border-radius: 50%;
-  border: 5px solid var(--surface);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-  margin-top: -62px;
-  margin-bottom: 1rem;
-  background: var(--surface);
+  border-radius: 22px;
+  border: 2px solid rgba(96, 165, 250, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
-.hero-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
+.hero-info {
+  flex: 1;
 }
 
 h1 {
-  font-size: 2.3rem;
+  font-size: 2.4rem;
   font-weight: 700;
   line-height: 1.15;
 }
@@ -166,25 +150,27 @@ h1 {
 .role {
   color: var(--accent);
   font-weight: 600;
-  font-size: 0.95rem;
-  margin-top: 0.25rem;
+  font-size: 0.98rem;
+  margin-top: 0.3rem;
+  margin-bottom: 0.85rem;
 }
 
 .bio {
   color: var(--muted);
-  font-size: 0.98rem;
-  max-width: 650px;
+  font-size: 0.96rem;
+  margin-bottom: 1.4rem;
 }
 
 .hero-buttons {
   display: flex;
   gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 /* Buttons */
 .btn-primary, .btn-secondary {
   display: inline-block;
-  padding: 0.65rem 1.3rem;
+  padding: 0.65rem 1.35rem;
   border-radius: 12px;
   font-size: 0.88rem;
   font-weight: 600;
@@ -215,26 +201,78 @@ h1 {
   transform: translateY(-2px);
 }
 
-/* Bento 2-Column Grid */
-.bento-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.25rem;
-}
-
+/* General Card */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 1.75rem;
+  padding: 1.75rem 2rem;
   box-shadow: var(--shadow);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover);
   border-color: rgba(96, 165, 250, 0.35);
+}
+
+/* Straight-Line Education Timeline */
+.edu-line {
+  border-left: 2px solid rgba(96, 165, 250, 0.35);
+  padding-left: 1.75rem;
+  margin-left: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.edu-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1.25rem;
+  align-items: baseline;
+}
+
+.edu-item::before {
+  content: "";
+  position: absolute;
+  left: -2.18rem;
+  top: 0.45rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--surface);
+}
+
+.edu-date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.edu-content h3 {
+  font-size: 1.22rem;
+  margin-bottom: 0.2rem;
+}
+
+.institution {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.45rem;
+}
+
+.card-text {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Bento 2-Column Grid for Projects */
+.bento-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
 }
 
 .tag {
@@ -246,23 +284,6 @@ h1 {
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
   margin-bottom: 0.75rem;
-}
-
-.card h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.25rem;
-}
-
-.institution {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--text);
-  margin-bottom: 0.65rem;
-}
-
-.card-text {
-  color: var(--muted);
-  font-size: 0.92rem;
 }
 
 /* Clickable Project Cards */
@@ -444,7 +465,7 @@ footer {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   .navbar {
     margin: 0.75rem 1rem 0;
     padding: 0.75rem 1.25rem;
@@ -455,8 +476,16 @@ footer {
   .nav-links a {
     font-size: 0.8rem;
   }
-  .hero-body {
-    padding: 0 1.5rem 1.75rem;
+  .hero-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+  .hero-buttons {
+    justify-content: center;
+  }
+  .edu-item {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 }
-
