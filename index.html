@@ -3,165 +3,415 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+  <title>Alya Zulfah — Portfolio</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --surface: #11192c;
+      --surface-hover: #17223b;
+      --border: #1e2c4a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --btn-secondary: #1e293b;
+    }
 
-  <!-- Floating Frosted Navbar -->
-  <nav class="navbar">
-    <a href="#" class="nav-logo">Your Name</a>
-    <div class="nav-links">
-      <a href="#education">Education</a>
-      <a href="#projects">Projects</a>
-      <a href="#reflection">Reflection</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
- <!-- HERO BENTO CARD: Name on Left, Photo on Right -->
-    <header class="hero-card">
-      <div class="hero-info">
-        <h1>Your Name</h1>
-        <p class="role">[Your Course / Major] Student • Johor Bahru</p>
-        <p class="bio">
-          Write a short, genuine 2-sentence introduction about yourself, what you study, and the kind of projects you enjoy creating.
-        </p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn-primary">View Projects</a>
-          <a href="#contact" class="btn-secondary">Contact</a>
-        </div>
-      </div>
-      <img src="profile.jpg" alt="Your Name" class="profile-pic" />
-    </header>
-          <a href="#contact" class="btn-secondary">Contact</a>
-        </div>
-      </div>
-    </header>
+    html {
+      scroll-behavior: smooth;
+    }
 
-    <!-- EDUCATION SECTION: Straight-Line Layout -->
-    <section id="education">
-      <h2 class="section-title">Education</h2>
-      <div class="card edu-container">
-        <div class="edu-line">
-          <div class="edu-item">
-            <span class="edu-date">2023 – Present</span>
-            <div class="edu-content">
-              <h3>Bachelor of [Your Major]</h3>
-              <p class="institution">University Name</p>
-              <p class="card-text">Relevant coursework, academic achievements, or student activities.</p>
-            </div>
-          </div>
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      padding: 1.5rem 1rem 4rem;
+    }
 
-          <div class="edu-item">
-            <span class="edu-date">Graduated 2023</span>
-            <div class="edu-content">
-              <h3>Pre-University / High School</h3>
-              <p class="institution">School Name</p>
-              <p class="card-text">Key subjects, awards, or leadership roles.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
 
-    <!-- CLICKABLE PROJECTS SECTION -->
-    <section id="projects">
-      <div class="section-head-row">
-        <h2 class="section-title">Projects</h2>
-        <span class="hint">Click a project to see details</span>
-      </div>
+    /* Navigation */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.9rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      position: sticky;
+      top: 1rem;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
 
-      <div class="bento-grid-2">
-        <!-- Project 1 -->
-        <article class="project-card" onclick="document.getElementById('modal-1').showModal()">
-          <div class="project-thumb">
-            <img src="project1.jpg" alt="Project One" />
-            <span class="zoom-badge">View Details ↗</span>
-          </div>
-          <div class="project-body">
-            <span class="tag">Web / Design</span>
-            <h3>Project Title One</h3>
-            <p class="card-text">Short summary of what this project is and what you built.</p>
-          </div>
-        </article>
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      text-decoration: none;
+    }
 
-        <!-- Project 2 -->
-        <article class="project-card" onclick="document.getElementById('modal-2').showModal()">
-          <div class="project-thumb">
-            <img src="project2.jpg" alt="Project Two" />
-            <span class="zoom-badge">View Details ↗</span>
-          </div>
-          <div class="project-body">
-            <span class="tag">Research / App</span>
-            <h3>Project Title Two</h3>
-            <p class="card-text">Short summary of what this project is and what you built.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
 
-    <!-- PROJECT POP-UP MODALS -->
-    <dialog id="modal-1" class="modal" onclick="if(event.target===this)this.close()">
-      <div class="modal-box">
-        <button class="close-btn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
-        <img src="project1.jpg" alt="Project One Full" />
-        <div class="modal-content">
-          <span class="tag">Tools: HTML • CSS • Figma</span>
-          <h3>Project Title One</h3>
-          <p>Write the full details of your project here—what the goal was, how you built it, and what you learned along the way.</p>
-          <a href="https://github.com" target="_blank" class="btn-primary">Open Project Link ↗</a>
-        </div>
-      </div>
-    </dialog>
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
 
-    <dialog id="modal-2" class="modal" onclick="if(event.target===this)this.close()">
-      <div class="modal-box">
-        <button class="close-btn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
-        <img src="project2.jpg" alt="Project Two Full" />
-        <div class="modal-content">
-          <span class="tag">Tools: Research • Canva</span>
-          <h3>Project Title Two</h3>
-          <p>Write the full details of Project Two here—explain your process, key features, and final outcome.</p>
-          <a href="https://github.com" target="_blank" class="btn-primary">Open Project Link ↗</a>
-        </div>
-      </div>
-    </dialog>
+    nav a:hover {
+      color: var(--text-main);
+    }
 
-    <!-- REFLECTION SECTION -->
-    <section id="reflection">
-      <h2 class="section-title">Reflection</h2>
-      <div class="card reflection-card">
-        <p class="reflection-lead">
-          “A short headline takeaway summarizing your personal growth and learning journey.”
-        </p>
-        <p class="card-text">
-          Write your full reflection paragraph here. Talk about what you learned from your coursework and projects, challenges you overcame, and what you look forward to building next.
-        </p>
-      </div>
-    </section>
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3rem 2.75rem;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
 
-    <!-- CONTACT SECTION -->
-    <section id="contact">
-      <h2 class="section-title">Contact</h2>
-      <div class="card contact-card">
-        <div>
-          <h3>Get in touch</h3>
-          <p class="card-text">Feel free to reach out via email or connect with me online.</p>
-        </div>
-        <div class="contact-actions">
-          <a href="mailto:youremail@example.com" class="btn-primary">Email Me</a>
-          <a href="https://linkedin.com" target="_blank" class="btn-secondary">LinkedIn ↗</a>
-          <a href="https://github.com" target="_blank" class="btn-secondary">GitHub ↗</a>
-        </div>
-      </div>
-    </section>
+    .hero h1 {
+      font-size: 2.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
 
-  </main>
+    .hero .subtitle {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 1.15rem;
+    }
 
-  <footer>
-    <p>© 2026 Your Name</p>
-  </footer>
+    .hero p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 1.75rem;
+      font-size: 1rem;
+    }
 
-</body>
-</html>
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.4rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #080d1a;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: var(--btn-secondary);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    /* Profile Portrait */
+    .avatar-box {
+      width: 210px;
+      height: 210px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: #0b1222;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: end;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Timeline / Education */
+    .timeline {
+      border-left: 2px solid var(--border);
+      margin-left: 0.6rem;
+      padding-left: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2.18rem;
+      top: 0.4rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+
+    .timeline-date {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .timeline-org {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .tag {
+      background: rgba(96, 165, 250, 0.12);
+      color: var(--accent);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .view-link {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .project-card:hover .view-link {
+      color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Reflection & Contact Cards */
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    .quote-lead {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .card-box p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .subtle-note {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    dialog {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 520px;
+      width: 92%;
+      margin: auto;
+    }
+
+    dialog::backdrop {
+      background: rgba(4, 7, 15, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      background: var(--btn-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .modal-body p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .modal-tech {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        gap: 0.65rem;
+        border-radius: 18px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+        text-align: left;
+      }
+
+      .avatar
