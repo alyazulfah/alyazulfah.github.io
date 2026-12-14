@@ -414,4 +414,207 @@
         text-align: left;
       }
 
-      .avatar
+      .avatar-box {
+        justify-self: start;
+        width: 150px;
+        height: 150px;
+      }
+
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Navigation -->
+    <header>
+      <a href="#" class="brand">Alya Zulfah</a>
+      <nav>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+      <div>
+        <h1>Alya Zulfah</h1>
+        <div class="subtitle">Computer Science Student • Johor Bahru</div>
+        <p>
+          I enjoy building clean web interfaces, exploring data engineering workflows, and turning coursework concepts into practical software projects.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Contact</a>
+        </div>
+      </div>
+
+      <!-- Replace profile.jpg with your actual image filename in the same repo folder -->
+      <div class="avatar-box">
+        <img
+          src="profile.jpg"
+          alt="Alya Zulfah"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <div class="avatar-fallback" style="display: none;">
+          Add <strong>profile.jpg</strong> to your repository folder
+        </div>
+      </div>
+    </div>
+
+    <!-- Education Section -->
+    <section id="education">
+      <div class="section-header">
+        <h2>Education</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2023 – Present</div>
+          <h3>Bachelor of Computer Science (Data Engineering)</h3>
+          <div class="timeline-org">Universiti Teknologi Malaysia (UTM)</div>
+          <p class="timeline-desc">
+            Relevant coursework: Introduction to Data Engineering, C++ Programming, Digital Logic Design, and Web Programming.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Graduated 2023</div>
+          <h3>Pre-University / Foundation Studies</h3>
+          <div class="timeline-org">[Your Previous Institution]</div>
+          <p class="timeline-desc">
+            Focused on Mathematics, Physics, and foundational computing principles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <p>Click a project card to view technical details</p>
+      </div>
+
+      <div class="projects-grid">
+        <button
+          type="button"
+          class="project-card"
+          onclick="openModal(
+            'Industry Talk & Coursework Archive',
+            'HTML5 • CSS3 • GitHub Pages',
+            'Designed and deployed a responsive web interface to present industry talk reflections and structured PDF documentation for coursework assessment.',
+            'https://github.com/alyazulfah'
+          )"
+        >
+          <div>
+            <div class="project-meta">
+              <span class="tag">Web / HTML & CSS</span>
+              <span class="view-link">View Details ↗</span>
+            </div>
+            <h3>Industry Talk Web Showcase</h3>
+            <p>A responsive GitHub Pages site presenting embedded PDF documentation and structured course takeaways.</p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="project-card"
+          onclick="openModal(
+            'Sequential Counter & Digital Logic Design',
+            'Digital Logic • Boolean Algebra • Flip-Flops',
+            'Designed and verified synchronous and asynchronous mod-6 ripple counters using truth tables, excitation rules, and minimized logic gate implementations.',
+            'https://github.com/alyazulfah'
+          )"
+        >
+          <div>
+            <div class="project-meta">
+              <span class="tag">Systems / Logic</span>
+              <span class="view-link">View Details ↗</span>
+            </div>
+            <h3>Mod-6 Ripple Counter Analysis</h3>
+            <p>State transition design, Boolean simplification, and timing verification for sequential digital circuits.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Reflection Section -->
+    <section id="reflection">
+      <div class="section-header">
+        <h2>Reflection</h2>
+      </div>
+      <div class="card-box">
+        <div class="quote-lead">
+          “Bridging theoretical foundations with structured, user-focused implementation.”
+        </div>
+        <p>
+          Working across data engineering, digital logic, and web development taught me how lower-level system rules directly shape clean user-facing applications. Breaking complex specifications down into modular components—whether simplifying Boolean expressions or structuring semantic HTML and CSS—made debugging far more predictable and improved how I document my work.
+        </p>
+        <div class="subtle-note">
+          Built with semantic HTML5 & CSS3 • Hosted on GitHub Pages for coursework portfolio assessment.
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="section-header">
+        <h2>Contact</h2>
+      </div>
+      <div class="card-box">
+        <h3 style="margin-bottom: 0.35rem;">Get in touch</h3>
+        <p style="margin-bottom: 1.25rem;">
+          Feel free to reach out via email or connect with me on GitHub and LinkedIn.
+        </p>
+        <div class="btn-group">
+          <a href="mailto:your.email@example.com" class="btn btn-primary">Email Me</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
+          <a href="https://github.com/alyazulfah" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Alya Zulfah
+    </footer>
+  </div>
+
+  <!-- Interactive Project Modal -->
+  <dialog id="projectModal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Project Title</h3>
+      <button type="button" class="close-btn" onclick="document.getElementById('projectModal').close()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tech" id="modalTech"></div>
+      <p id="modalDesc"></p>
+      <a id="modalLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub ↗</a>
+    </div>
+  </dialog>
+
+  <script>
+    function openModal(title, tech, desc, link) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalTech").textContent = tech;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalLink").href = link;
+      document.getElementById("projectModal").showModal();
+    }
+
+    // Close modal when clicking outside the dialog box
+    document.getElementById("projectModal").addEventListener("click", function (e) {
+      const rect = this.getBoundingClientRect();
+      const isInDialog =
+        rect.top <= e.clientY &&
+        e.clientY <= rect.top + rect.height &&
+        rect.left <= e.clientX &&
+        e.clientX <= rect.left + rect.width;
+      if (!isInDialog) this.close();
+    });
+  </script>
+</body>
+</html>
