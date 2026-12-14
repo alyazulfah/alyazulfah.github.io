@@ -3,618 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alya Zulfah — Portfolio</title>
-  <style>
-    :root {
-      --bg: #080d1a;
-      --surface: #11192c;
-      --surface-hover: #17223b;
-      --border: #1e2c4a;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-hover: #3b82f6;
-      --btn-secondary: #1e293b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.6;
-      padding: 1.5rem 1rem 4rem;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    /* Navigation */
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.9rem 1.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.25rem;
-      position: sticky;
-      top: 1rem;
-      z-index: 10;
-      backdrop-filter: blur(8px);
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text-main);
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--text-main);
-    }
-
-    /* Hero Card */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 3rem 2.75rem;
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 2.5rem;
-      align-items: center;
-      margin-bottom: 3.5rem;
-    }
-
-    .hero h1 {
-      font-size: 2.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 0.45rem;
-    }
-
-    .hero .subtitle {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 1.05rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      max-width: 540px;
-      margin-bottom: 1.75rem;
-      font-size: 1rem;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.72rem 1.4rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #080d1a;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background-color: var(--btn-secondary);
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--surface-hover);
-      border-color: var(--accent);
-    }
-
-    /* Profile Portrait */
-    .avatar-box {
-      width: 210px;
-      height: 210px;
-      border-radius: 24px;
-      border: 1px solid var(--border);
-      background: #0b1222;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      justify-self: end;
-    }
-
-    .avatar-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .avatar-fallback {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      text-align: center;
-      padding: 1rem;
-    }
-
-    /* Sections */
-    section {
-      margin-bottom: 3.5rem;
-      scroll-margin-top: 5.5rem;
-    }
-
-    .section-header {
-      margin-bottom: 1.5rem;
-    }
-
-    .section-header h2 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    /* Timeline / Education */
-    .timeline {
-      border-left: 2px solid var(--border);
-      margin-left: 0.6rem;
-      padding-left: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .timeline-item {
-      position: relative;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -2.18rem;
-      top: 0.4rem;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--bg);
-    }
-
-    .timeline-date {
-      color: var(--accent);
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    .timeline-item h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-
-    .timeline-org {
-      color: var(--text-muted);
-      font-style: italic;
-      font-size: 0.95rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .timeline-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.6rem;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: inherit;
-      font-family: inherit;
-    }
-
-    .project-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      background: var(--surface-hover);
-    }
-
-    .project-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-      font-size: 0.82rem;
-    }
-
-    .tag {
-      background: rgba(96, 165, 250, 0.12);
-      color: var(--accent);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .view-link {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .project-card:hover .view-link {
-      color: var(--accent);
-    }
-
-    .project-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .project-card p {
-      color: var(--text-muted);
-      font-size: 0.93rem;
-    }
-
-    /* Reflection & Contact Cards */
-    .card-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-    }
-
-    .quote-lead {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 0.85rem;
-    }
-
-    .card-box p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    .subtle-note {
-      margin-top: 1rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    /* Modal */
-    dialog {
-      background: var(--surface);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-      max-width: 520px;
-      width: 92%;
-      margin: auto;
-    }
-
-    dialog::backdrop {
-      background: rgba(4, 7, 15, 0.78);
-      backdrop-filter: blur(4px);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .close-btn {
-      background: var(--btn-secondary);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      border-radius: 8px;
-      padding: 0.3rem 0.65rem;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .modal-body p {
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-    }
-
-    .modal-tech {
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      margin-top: 2rem;
-    }
-
-    @media (max-width: 720px) {
-      header {
-        flex-direction: column;
-        gap: 0.65rem;
-        border-radius: 18px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 2rem 1.5rem;
-        text-align: left;
-      }
-
-      .avatar-box {
-        justify-self: start;
-        width: 150px;
-        height: 150px;
-      }
-
-      .hero h1 {
-        font-size: 2.1rem;
-      }
-    }
-  </style>
+  <title>Alya Zulfah — Computer Science (Data Engineering)</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <!-- Top Navigation -->
-    <header>
-      <a href="#" class="brand">Alya Zulfah</a>
-      <nav>
-        <a href="#education">Education</a>
-        <a href="#projects">Projects</a>
-        <a href="#reflection">Reflection</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+  <header class="navbar">
+    <a href="#top" class="brand">Alya Zulfah</a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#projects">C++</a>
+      <a href="https://www.figma.com/design/FC7AX4ahdg1Sx91RLucPhf/Portfolio--Community-" target="_blank" rel="noopener noreferrer">Figma</a>
+      <a href="https://github.com/alyazulfah" target="_blank" rel="noopener noreferrer">Github</a>
+    </nav>
+  </header>
 
-    <!-- Hero Section -->
-    <div class="hero">
-      <div>
-        <h1>Alya Zulfah</h1>
-        <div class="subtitle">Computer Science Student • Johor Bahru</div>
-        <p>
-          I enjoy building clean web interfaces, exploring data engineering workflows, and turning coursework concepts into practical software projects.
-        </p>
-        <div class="btn-group">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="#contact" class="btn btn-secondary">Contact</a>
-        </div>
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="greeting">Hello, I’m Alya Zulfah,</p>
+        <h1 class="hero-title">
+          COMPUTER SCIENCE<br />
+          <span>(DATA ENGINEERING) STUDENT</span>
+        </h1>
+        <a href="#education" class="btn-resume">Resume</a>
       </div>
-
-      <!-- Replace profile.jpg with your actual image filename in the same repo folder -->
-      <div class="avatar-box">
-        <img
-          src="profile.jpg"
-          alt="Alya Zulfah"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-        />
-        <div class="avatar-fallback" style="display: none;">
-          Add <strong>profile.jpg</strong> to your repository folder
-        </div>
-      </div>
-    </div>
-
-    <!-- Education Section -->
-    <section id="education">
-      <div class="section-header">
-        <h2>Education</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">2023 – Present</div>
-          <h3>Bachelor of Computer Science (Data Engineering)</h3>
-          <div class="timeline-org">Universiti Teknologi Malaysia (UTM)</div>
-          <p class="timeline-desc">
-            Relevant coursework: Introduction to Data Engineering, C++ Programming, Digital Logic Design, and Web Programming.
-          </p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">Graduated 2023</div>
-          <h3>Pre-University / Foundation Studies</h3>
-          <div class="timeline-org">[Your Previous Institution]</div>
-          <p class="timeline-desc">
-            Focused on Mathematics, Physics, and foundational computing principles.
-          </p>
-        </div>
+      <div class="hero-media">
+        <img src="assets/profile.jpg" alt="Alya Zulfah wearing a navy hijab and glasses" />
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects">
-      <div class="section-header">
-        <h2>Projects</h2>
-        <p>Click a project card to view technical details</p>
-      </div>
-
-      <div class="projects-grid">
-        <button
-          type="button"
-          class="project-card"
-          onclick="openModal(
-            'Industry Talk & Coursework Archive',
-            'HTML5 • CSS3 • GitHub Pages',
-            'Designed and deployed a responsive web interface to present industry talk reflections and structured PDF documentation for coursework assessment.',
-            'https://github.com/alyazulfah'
-          )"
-        >
+    <section id="education" class="section">
+      <h2>Education</h2>
+      <div class="edu-list">
+        <article class="edu-card">
+          <img src="assets/utm-crest.png" alt="Universiti Teknologi Malaysia crest" class="crest" />
           <div>
-            <div class="project-meta">
-              <span class="tag">Web / HTML & CSS</span>
-              <span class="view-link">View Details ↗</span>
-            </div>
-            <h3>Industry Talk Web Showcase</h3>
-            <p>A responsive GitHub Pages site presenting embedded PDF documentation and structured course takeaways.</p>
+            <p class="date">2026 - Present</p>
+            <h3>Universiti Teknologi Malaysia (UTM)</h3>
+            <p class="detail">Bachelor’s in Computer Science (Data Engineering) with Honours</p>
           </div>
-        </button>
+        </article>
 
-        <button
-          type="button"
-          class="project-card"
-          onclick="openModal(
-            'Sequential Counter & Digital Logic Design',
-            'Digital Logic • Boolean Algebra • Flip-Flops',
-            'Designed and verified synchronous and asynchronous mod-6 ripple counters using truth tables, excitation rules, and minimized logic gate implementations.',
-            'https://github.com/alyazulfah'
-          )"
-        >
+        <article class="edu-card">
+          <img src="assets/uitm-crest.png" alt="Universiti Teknologi MARA crest" class="crest" />
           <div>
-            <div class="project-meta">
-              <span class="tag">Systems / Logic</span>
-              <span class="view-link">View Details ↗</span>
-            </div>
-            <h3>Mod-6 Ripple Counter Analysis</h3>
-            <p>State transition design, Boolean simplification, and timing verification for sequential digital circuits.</p>
+            <p class="date">2025 - 2026</p>
+            <h3>Universiti Teknologi MARA (UiTM)</h3>
+            <p class="detail">Foundation in Science</p>
           </div>
-        </button>
+        </article>
+
+        <article class="edu-card">
+          <img src="assets/stf-crest.png" alt="Sekolah Tun Fatimah crest" class="crest" />
+          <div>
+            <p class="date">2020 - 2024</p>
+            <h3>Sekolah Tun Fatimah (STF)</h3>
+            <p class="detail">Science Stream</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Reflection Section -->
-    <section id="reflection">
-      <div class="section-header">
-        <h2>Reflection</h2>
-      </div>
-      <div class="card-box">
-        <div class="quote-lead">
-          “Bridging theoretical foundations with structured, user-focused implementation.”
-        </div>
-        <p>
-          Working across data engineering, digital logic, and web development taught me how lower-level system rules directly shape clean user-facing applications. Breaking complex specifications down into modular components—whether simplifying Boolean expressions or structuring semantic HTML and CSS—made debugging far more predictable and improved how I document my work.
-        </p>
-        <div class="subtle-note">
-          Built with semantic HTML5 & CSS3 • Hosted on GitHub Pages for coursework portfolio assessment.
-        </div>
-      </div>
-    </section>
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="project-list">
+        <article class="project-card">
+          <a href="https://lnkd.in/p/g9QexWYh" target="_blank" rel="noopener noreferrer" class="project-img-link">
+            <img src="assets/creative-thinking.png" alt="Creative Thinking industry talk poster featuring Dr. Zahari Othman" />
+          </a>
+          <div class="project-body">
+            <p class="date">3 November 2026</p>
+            <h3>Industry Talk 1: Creative Thinking</h3>
+            <p>
+              Attended an industry sharing session by Dr. Zahari Othman, Director of CenT-TI, focusing on creative thinking, innovation, and problem-solving in technology. Explored how design thinking, critical thinking, and adaptability can be applied to develop innovative solutions for real-world challenges in computer science.
+            </p>
+            <a href="https://lnkd.in/p/g9QexWYh" target="_blank" rel="noopener noreferrer" class="project-link">View Report →</a>
+          </div>
+        </article>
 
-    <!-- Contact Section -->
-    <section id="contact">
-      <div class="section-header">
-        <h2>Contact</h2>
-      </div>
-      <div class="card-box">
-        <h3 style="margin-bottom: 0.35rem;">Get in touch</h3>
-        <p style="margin-bottom: 1.25rem;">
-          Feel free to reach out via email or connect with me on GitHub and LinkedIn.
-        </p>
-        <div class="btn-group">
-          <a href="mailto:your.email@example.com" class="btn btn-primary">Email Me</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
-          <a href="https://github.com/alyazulfah" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
-        </div>
+        <article class="project-card">
+          <a href="https://youtu.be/sXeJO32gvuQ" target="_blank" rel="noopener noreferrer" class="project-img-link">
+            <img src="assets/uber-lifecycle.png" alt="Uber app displayed on a phone beside the Uber logo" />
+          </a>
+          <div class="project-body">
+            <p class="date">30 November 2026</p>
+            <h3>Video: Uber Ride Hailing &amp; Delivery</h3>
+            <p>
+              Explored how Uber manages and processes large volumes of data through the Data Engineering Lifecycle. The project examines the different stages of the lifecycle, including data generation, storage, ingestion, transformation, serving, and orchestration, using Uber’s data platform as a real-world example.
+            </p>
+            <a href="https://youtu.be/sXeJO32gvuQ" target="_blank" rel="noopener noreferrer" class="project-link">Watch Video →</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <footer>
-      © 2026 Alya Zulfah
-    </footer>
-  </div>
+    <section id="reflection" class="section">
+      <h2>Reflection</h2>
+      <p class="reflection-text">
+        My first semester in Data Engineering at UTM gave me a good start in coding, building websites, and understanding how data systems work. Listening to industry speakers and working on projects showed me how to solve real problems, adapt to new tools, and think beyond just memorizing.
+      </p>
+    </section>
 
-  <!-- Interactive Project Modal -->
-  <dialog id="projectModal">
-    <div class="modal-header">
-      <h3 id="modalTitle">Project Title</h3>
-      <button type="button" class="close-btn" onclick="document.getElementById('projectModal').close()">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="modal-tech" id="modalTech"></div>
-      <p id="modalDesc"></p>
-      <a id="modalLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub ↗</a>
-    </div>
-  </dialog>
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="contact-links">
+        <a href="mailto:alyazulfahzaki@gmail.com">Email</a>
+        <a href="https://github.com/alyazulfah" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/posts/alya-zulfah-mohd-zaki-45a15b443_s03-g1-industry-talk-1-report-creative-ugcPost-7531339684287873024-51Ge/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </section>
+  </main>
 
-  <script>
-    function openModal(title, tech, desc, link) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalTech").textContent = tech;
-      document.getElementById("modalDesc").textContent = desc;
-      document.getElementById("modalLink").href = link;
-      document.getElementById("projectModal").showModal();
-    }
-
-    // Close modal when clicking outside the dialog box
-    document.getElementById("projectModal").addEventListener("click", function (e) {
-      const rect = this.getBoundingClientRect();
-      const isInDialog =
-        rect.top <= e.clientY &&
-        e.clientY <= rect.top + rect.height &&
-        rect.left <= e.clientX &&
-        e.clientX <= rect.left + rect.width;
-      if (!isInDialog) this.close();
-    });
-  </script>
+  <footer class="footer">
+    <p>© 2026 Alya Zulfah. All rights reserved.</p>
+  </footer>
 </body>
 </html>
